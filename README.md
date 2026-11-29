@@ -40,24 +40,31 @@ netroom 是一套自托管的联机 SDK：「HTTP 信令面 + iroh/QUIC 数据�
 | [`netroom-bevy-example`](crates/netroom-bevy-example) | Bevy 多人小游戏示例（金币争夺战） |
 | [`netroom-bevy-goldminer`](crates/netroom-bevy-goldminer) | Bevy 双人黄金矿工：真锁步，可编成 wasm |
 
-前三个是要发布到 crates.io 的部分；后三个要按本机的 Godot / wasm 工具链构建，
+前三个 crate 都发布在 crates.io 上；后三个要按本机的 Godot / wasm 工具链构建，
 只留在仓库里。
 
 ## 怎么用
 
-三个 crate 都在仓库里，clone 下来按 path 依赖用：
-
 ```toml
 [dependencies]
-netroom-core = { path = "../netroom/crates/netroom-core" }
-# 信令服务器当库嵌进自己的服务时才需要：
-netroom-server = { path = "../netroom/crates/netroom-server" }
+netroom-core = "0.1"    # Rust 客户端 SDK
+netroom-server = "0.1"  # 信令服务器：当库嵌进自己的服务时才需要
+netroom-ffi = "0.1"     # C ABI：给 Unity / Godot 等引擎
 ```
 
 只想起一台信令服务器的话，不需要写代码：
 
 ```sh
-cargo run -p netroom-server -- --port 38198
+cargo install netroom-server
+netroom-server --port 38198
+```
+
+要用未发布的修订版：clone 下来按 path 依赖用（仓库内部几个 crate 之间用的是
+path + version）。
+
+```toml
+[dependencies]
+netroom-core = { path = "../netroom/crates/netroom-core" }
 ```
 
 各 crate 的用法见它们的 README：[netroom-core](crates/netroom-core)（建房 /
