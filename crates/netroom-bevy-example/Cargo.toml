@@ -1,0 +1,15 @@
+[package]
+name = "netroom-bevy-example"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "netroom 多人小游戏示例（Bevy）：金币争夺战——信令建房 → iroh 直连 → host 权威判定"
+publish = false
+
+[dependencies]
+bevy = "0.20"
+netroom-core = { path = "../netroom-core" }
+tokio.workspace = true

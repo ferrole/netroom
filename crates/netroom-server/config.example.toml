@@ -1,0 +1,37 @@
+# netroom-server 配置示例。
+# 复制为 netroom-server.toml（与启动时的工作目录同级）即可生效；
+# 或用 --config <path> 指定其他路径。CLI 参数优先于本文件。
+# 所有字段均可省略。
+
+# HTTP 监听端口（默认 38198）
+#port = 38198
+
+# 房间数上限，满时清掉最早创建的房间（默认 32）
+#room_limit = 32
+
+# 心跳 TTL 秒数，超时成员被清除、host 超时房间解散（默认 90）
+#ttl_secs = 90
+
+# 信令 API 鉴权 Bearer token；不设 = 无鉴权
+#token = "signaling-secret"
+
+# 可分发的客户端令牌预置列表：与 token 任一匹配即可过信令鉴权。
+# 更常用的是在管理后台（/admin）运行时签发（服务器随机生成、持久化到
+# netroom-tokens.json），把生成的串发给玩家，联机时填进「令牌」框。
+#tokens = ["friend-circle-token"]
+
+# 客户端令牌持久化文件；空串 = 关闭持久化（默认 netroom-tokens.json）
+#tokens_file = "netroom-tokens.json"
+
+# 管理后台密码（Bearer）；不设 = admin 只读（可看 overview，kick/ban 一律 403）。
+# 建议公网部署必设——否则任何能访问到服务器的人只能看不能动。
+#admin_password = "admin-secret"
+
+# app_id 白名单：只允许列表内的应用建房；空 = 不限
+#allow_apps = ["anyemu", "demo-pico8"]
+
+# IP 黑名单持久化文件；空串 = 关闭持久化（默认 netroom-bans.json）
+#bans_file = "netroom-bans.json"
+
+# 启动时预拉黑的 IP
+#ban_ips = ["203.0.113.66"]

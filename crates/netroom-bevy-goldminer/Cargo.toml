@@ -1,0 +1,32 @@
+[package]
+name = "netroom-bevy-goldminer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "netroom 双人黄金矿工（Bevy）：LockstepSession 真锁步——逐 tick 聚合输入 + 确定性模拟 + 哈希 desync 检测"
+publish = false
+
+[dependencies]
+# 只开 2d + ui（默认的 3d/音频等是纯死重，wasm 体积差数倍）；
+# webgl2 为 Web 渲染后端（原生平台自动忽略）。
+bevy = { version = "0.20", default-features = false, features = [
+    "2d",
+    "ui",
+    "webgl2",
+] }
+resvg = "0.50"
+toml.workspace = true
+# 内嵌像素字体（assets/fonts/，OFL）：编译期 zstd 压缩、运行时惰性解压。
+include-bytes-zstd = "0.1"
+
+# 原生专用：iroh/tokio 联机栈无法在 wasm 运行，web 版走本地双人（net.rs 有 wasm 桩）。
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+dirs.workspace = true
+netroom-core = { path = "../netroom-core" }
+tokio.workspace = true
+
+[target.wasm32-unknown-unknown.dependencies]
+wasm-bindgen = "=0.2.130"

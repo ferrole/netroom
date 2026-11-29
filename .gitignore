@@ -1,0 +1,11 @@
+/target
+.DS_Store
+
+# netroom-server 黑名单/令牌持久化（运行时数据，落在启动时的工作目录下）
+netroom-bans.json
+netroom-tokens.json
+
+# netroom-bevy-goldminer web 构建产物（index.html 保留，js/wasm 由 wasm-bindgen 生成）
+crates/netroom-bevy-goldminer/web/*.js
+crates/netroom-bevy-goldminer/web/*.wasm
+crates/netroom-bevy-goldminer/web/*.d.ts

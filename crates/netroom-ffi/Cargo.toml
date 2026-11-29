@@ -1,0 +1,26 @@
+[package]
+name = "netroom-ffi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "C ABI for the netroom netplay SDK: a polling event API with opaque handles for Unity, Godot and other engines; the async runtime stays inside"
+readme = "README.md"
+keywords = ["netplay", "ffi", "c-abi", "multiplayer", "netroom"]
+categories = ["game-development", "external-ffi-bindings"]
+
+[lib]
+name = "netroom_ffi"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[dependencies]
+netroom-core = { path = "../netroom-core", version = "0.1" }
+tokio = { workspace = true, features = ["rt"] }
+
+[dev-dependencies]
+cbindgen = "0.29"
+netroom-server = { path = "../netroom-server", version = "0.1" }
+axum.workspace = true
+serde_json.workspace = true

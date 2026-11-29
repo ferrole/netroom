@@ -1,0 +1,62 @@
+[workspace]
+resolver = "2"
+members = ["crates/netroom-core", "crates/netroom-server", "crates/netroom-ffi", "crates/netroom-godot", "crates/netroom-bevy-example", "crates/netroom-bevy-goldminer"]
+# 日常 cargo build/test/clippy 默认只管发布到 crates.io 的三个 crate：
+# bevy 示例与 Godot 绑定会拖进整个 bevy / godot-rs，按 -p 显式构建。
+default-members = ["crates/netroom-core", "crates/netroom-server", "crates/netroom-ffi"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+# 六个 crate 统一 1.98，与 ferrole 系列其他 crate 一致。
+rust-version = "1.98"
+license = "MIT OR Apache-2.0"
+authors = ["Liangdi <wu@liangdi.me>"]
+repository = "https://github.com/ferrole/netroom"
+
+[workspace.dependencies]
+# 跨 crate 共享依赖：版本在此统一，crate 内用 `dep.workspace = true` 引用。
+# 各 crate 需要额外 feature 时用 `tokio = { workspace = true, features = ["…"] }`
+# 追加（feature 是可加的）。
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "net", "io-util"] }
+axum = "0.8"
+# 0.13 起 rustls-tls 改名 rustls；rustls 依赖自行选 crypto provider。
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"] }
+thiserror = "2"
+zstd = "0.14"
+tracing = "0.1"
+iroh = "1.5"
+toml = "1"
+sha2 = "0.11"
+dirs = "7"
+
+# netroom-server 内嵌管理后台 SPA 用：spa! 宏在宿主 crate 展开
+# rust-embed derive + paste 拼名，故 rust-embed / paste 必须是宿主的直接依赖。
+anycms-spa = { version = "0.7", features = ["axum"] }
+rust-embed = "8"
+paste = "1"
+
+# 发布构建（服务器二进制、FFI 库、示例游戏）：strip 符号表 + thin LTO
+# 跨 crate 去重。不开 panic="abort" / codegen-units=1：保留 unwind
+# （netroom-ffi 的 panic 护栏靠 catch_unwind），编译时间换 1~2% 体积不值得。
+[profile.release]
+strip = true
+lto = "thin"
+
+# goldminer Web 发布专用体积优化：只影响 --profile release-wasm 构建
+# （scripts/build-goldminer-web.sh --release），不动常规 release。
+[profile.release-wasm]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# debug / test 构建里依赖照常优化（opt-level 2）：沿用拆分前 anyemu 工作区
+# 的配置，全部测试都是在这个设置下验证的。本仓库的 crate 自身仍是
+# opt-level 0。
+[profile.dev.package."*"]
+opt-level = 2

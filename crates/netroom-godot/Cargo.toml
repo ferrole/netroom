@@ -1,0 +1,20 @@
+[package]
+name = "netroom-godot"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "netroom Godot 4 绑定（GDExtension）：NetroomClient 节点"
+# GDExtension 要按 Godot 版本在本机编译（构建期取 Godot 扩展 API 头文件），
+# 不发 crates.io。
+publish = false
+
+[lib]
+name = "netroom_godot"
+crate-type = ["cdylib"]
+
+[dependencies]
+godot = "0.5"
+netroom-ffi = { path = "../netroom-ffi" }

@@ -1,0 +1,26 @@
+language = "C"
+header = "/* netroom C ABI — 生成于 cbindgen，勿手改：cargo run -p netroom-ffi --example gen */"
+include_guard = "NETROOM_H"
+style = "both"
+no_includes = true
+# no_includes 关掉了 cbindgen 自动补的 <stdint.h>，而定长事件结构体用到
+# uint8_t / uint32_t——不补上的话头文件不自包含，只 #include 它的 C 文件编不过。
+sys_includes = ["stdint.h"]
+pragma_once = true
+
+[export]
+include = [
+    "EvKind",
+    "NetroomEvent",
+    "NetroomHandle",
+    "netroom_host",
+    "netroom_join",
+    "netroom_poll",
+    "netroom_broadcast",
+    "netroom_send",
+    "netroom_idx",
+    "netroom_close",
+    "NETROOM_MAX_DATA",
+    "NETROOM_CODE_LEN",
+    "NETROOM_MSG_LEN",
+]

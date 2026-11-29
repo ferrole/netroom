@@ -1,0 +1,43 @@
+[package]
+name = "netroom-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Self-hosted signaling server for the netroom netplay SDK: a room table and node address book over plain HTTP, with an embedded admin UI. Game data never passes through it"
+readme = "README.md"
+keywords = ["netplay", "signaling", "multiplayer", "game-server", "netroom"]
+categories = ["game-development", "network-programming"]
+# 管理后台 SPA 的构建产物随包发布：`cargo install` 与下游依赖不该要求本机有
+# node；缺了它，装出来的服务器 /admin 只有 build.rs 写的占位页。dist 由
+# `just admin-ui`（pnpm build）产出，发布前先跑。
+include = [
+    "/src",
+    "/tests",
+    "/build.rs",
+    "/config.example.toml",
+    "/web/dist/**",
+    "/README.md",
+    "/LICENSE-APACHE",
+    "/LICENSE-MIT",
+]
+
+[dependencies]
+axum.workspace = true
+tokio = { workspace = true, features = ["signal"] }
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+tracing.workspace = true
+# 管理后台：React SPA（web/）经 anycms-spa 的 spa! 宏内嵌进二进制，
+# 挂在 /admin（带 SPA fallback），JSON API 在 /admin/api/*。
+anycms-spa.workspace = true
+rust-embed.workspace = true
+paste.workspace = true
+# 房间密码只存 SHA-256 哈希（明文不出 join/create 请求）。
+sha2.workspace = true
+
+[dev-dependencies]
+reqwest.workspace = true
